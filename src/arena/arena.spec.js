@@ -1,5 +1,5 @@
-import {Lavalak} from "../lakmon/lavalak.js";
-import {Snowlak} from "../lakmon/snowlak.js";
+import {Lavalak} from "../monster/lavalak.js";
+import {Snowlak} from "../monster/snowlak.js";
 import {fight} from "./arena.js";
 
 describe('Test Arena', () => {

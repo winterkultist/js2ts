@@ -1,5 +1,5 @@
 import {Lavalak} from "./lavalak.js";
-import {performRandomPossibleAttack, regenerate, sufferAttack} from "./lakmon-util.js";
+import {performRandomPossibleAttack, regenerate, sufferAttack} from "./monster-util.js";
 import {Burn, Fireball} from "../attack/attacks.js";
 
 describe('Test performRandomPossibleAttack', () => {
@@ -60,7 +60,7 @@ describe('Test performRandomPossibleAttack', () => {
 
 
 describe('Test sufferAttack', () => {
-    it('should reduce health of lakmon', () => {
+    it('should reduce health of monster', () => {
         // arrange
         const myLavalak = {...Lavalak}
 
@@ -71,7 +71,7 @@ describe('Test sufferAttack', () => {
         expect(myLavalak.health).toBe(56)
     })
 
-    it('should not reduce health of lakmon beyond 0', () => {
+    it('should not reduce health of monster beyond 0', () => {
         // arrange
         const myLavalak = {
             ...Lavalak,
@@ -85,7 +85,7 @@ describe('Test sufferAttack', () => {
         expect(myLavalak.health).toBe(0)
     })
 
-    it('should halve the amount of damage received when lakmon has a resistance against the attack', () => {
+    it('should halve the amount of damage received when monster has a resistance against the attack', () => {
         // arrange
         const myLavalak = {
             ...Lavalak,

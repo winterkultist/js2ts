@@ -1,19 +1,19 @@
-import {getStatus, performRandomPossibleAttack, regenerate, sufferAttack} from "../lakmon/lakmon-util.js";
+import {getStatus, performRandomPossibleAttack, regenerate, sufferAttack} from "../monster/monster-util.js";
 import getElementIcon from "../utilities/element.js";
 
-export function fight(lakmonA, lakmonB) {
-    while (!isKo(lakmonA) && !isKo(lakmonB)) {
-        console.log(`${getStatus(lakmonA)} <-/-> ${getStatus(lakmonB)}`)
-        tradeBlows(lakmonA, lakmonB)
+export function fight(monsterA, monsterB) {
+    while (!isKo(monsterA) && !isKo(monsterB)) {
+        console.log(`${getStatus(monsterA)} <-/-> ${getStatus(monsterB)}`)
+        tradeBlows(monsterA, monsterB)
     }
 
-    if (isKo(lakmonA) && isKo(lakmonB)) {
+    if (isKo(monsterA) && isKo(monsterB)) {
         console.log('The fight ends in a draw')
         return {
             draw: true,
         }
     } else {
-        const winnerLakmon = (isKo(lakmonA)) ? lakmonB : lakmonA
+        const winnerLakmon = (isKo(monsterA)) ? monsterB : monsterA
         console.log(`${getStatus(winnerLakmon)} wins this fight!`)
         return {
             winner: winnerLakmon,
@@ -21,22 +21,22 @@ export function fight(lakmonA, lakmonB) {
     }
 }
 
-const tradeBlows = (lakmonA, lakmonB) => {
-    dealBlow(lakmonA, lakmonB)
-    dealBlow(lakmonB, lakmonA)
+const tradeBlows = (monsterA, monsterB) => {
+    dealBlow(monsterA, monsterB)
+    dealBlow(monsterB, monsterA)
 }
 
-const dealBlow = (lakmonAttacker, lakmonReceiver) => {
-    const attack = performRandomPossibleAttack(lakmonAttacker)
+const dealBlow = (monsterAttacker, monsterReceiver) => {
+    const attack = performRandomPossibleAttack(monsterAttacker)
     if (attack == null) {
-        regenerate(lakmonAttacker)
-        console.log(`${lakmonAttacker.name} is exhausted and needs to rest!`)
+        regenerate(monsterAttacker)
+        console.log(`${monsterAttacker.name} is exhausted and needs to rest!`)
     } else {
-        const receiverHealthBeforeAttack = lakmonReceiver.health
-        sufferAttack(lakmonReceiver, attack)
-        const damageDealt = receiverHealthBeforeAttack - lakmonReceiver.health
-        console.log(`${lakmonAttacker.name} attacks with ${getElementIcon(attack.element)}${attack.name} and deals ${damageDealt} damage.`)
+        const receiverHealthBeforeAttack = monsterReceiver.health
+        sufferAttack(monsterReceiver, attack)
+        const damageDealt = receiverHealthBeforeAttack - monsterReceiver.health
+        console.log(`${monsterAttacker.name} attacks with ${getElementIcon(attack.element)}${attack.name} and deals ${damageDealt} damage.`)
     }
 }
 
-const isKo = lakmon => lakmon.health <= 0
+const isKo = monster => monster.health <= 0

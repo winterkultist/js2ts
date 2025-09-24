@@ -4,10 +4,8 @@ This is a javascript project designed to be transformed into a typescript projec
 
 # TODO @Stefan
 
-Add a small test cheat sheet
 check for index.js
 check why intellij does import from dist, something is broken with tsc build
-rename Lakmon to just Monster
 perform possible attack (add a logging, so nullish coalesce can be learned)
 
 # Setup
@@ -21,10 +19,10 @@ Run `npm run test`
 ## Implement a small feature in js
 
 - Create a new attack with `element: 'acid'` in `attack.js`
-- Create a new acid lakmon in the folder `/src/lakmon`, the `Balsamlak` that uses the new attack
-- Create a test in `arena.spec.js` and let the Balsamlak fight another lakmon
-- Write a function `learnNewAttack` wherever you see fit, that learns a lakmon a new attack. (Pushes it into it's attacks array)
-  - This function should throw an error when an attack is learned that has a different element than the lakmon
+- Create a new acid monster in the folder `/src/monster`, the `Balsamlak` that uses the new attack
+- Create a test in `arena.spec.js` and let the Balsamlak fight another monster
+- Write a function `learnNewAttack` wherever you see fit, that learns a monster a new attack. (Pushes it into it's attacks array)
+  - This function should throw an error when an attack is learned that has a different element than the monster
   - Write a test for this function
 
 ## Change project to Typescript
@@ -64,11 +62,11 @@ Sadly, it still just looks like javascript 😔
 
 ## Refactor the code to use Typescript features!
 
-### Lakmon
+### Monster
 
-- Create a `Lakmon` Interface that looks like this:
+- Create a `Monster` Interface that looks like this:
 ```
-export interface Lakmon {
+export interface Monster {
     name: string
     element: string
     energy: number
@@ -79,10 +77,10 @@ export interface Lakmon {
     learnNewAttack: {(attack: Attack): void}
 }
 ```
-- Write an abstract class that does everything a Lakmon does
+- Write an abstract class that does everything a monster does
 - You will need to write your own `Attack` interface as well. Maybe you won't even need to change your attacks!
-- Write your `Lavalak` implementation. Preferrably it just has an empty constructor! Change the other Lakmons as well
-- We have nice objects now. It's time to move all functionality from `lakmon-util.ts` inside the Lakmon implementation
+- Write your `Lavalak` implementation. Preferrably it just has an empty constructor! Change the other monster as well
+- We have nice objects now. It's time to move all functionality from `monetser-util.ts` inside the monster implementation
 - Obviously you have to fix all tests 😊
 
 ## STRICT
@@ -101,30 +99,30 @@ export interface Lakmon {
 ## Element
 
 - Make an `Element` enum instead of using a string
-  - In `Lakmon` change `resistances` to element
+  - In `Monster` change `resistances` to element
 
 ## Generics
 
-- Make Lakmon generically have an Element type (`Lakmon<E extends Element>`)
-- Make Lakmons `learnNewAttack` generic, so you can get rid of the element checking logic
+- Make Monster generically have an Element type (`Monster<E extends Element>`)
+- Make Monsters `learnNewAttack` generic, so you can get rid of the element checking logic
   - Hint: You will also need to make Attack generic as well
   - Now we can safely change the constructor so only attacks of the same element are allowed
 
 ## New Features
 
-### Make Lakmon more convenient
+### Make Monster more convenient
 
-- Rewrite the Lakmon constructor to have resistances and health optional and give them default values
+- Rewrite the Monster constructor to have resistances and health optional and give them default values
 
-### Poison Lakmon
+### Poison Monster
 
-- Create a Poison Attack und a new Lakmon that uses poison
-  - Write a test to let it fight another Lakmon
+- Create a Poison Attack und a new Monster that uses poison
+  - Write a test to let it fight another Monster
 
 ### World Arena
 
 - Create a file `arena/world-arenas.ts`
-  - Write a function `fightArctic`, that only allows ice lakmons to fight each other. (Just call normal arena fight inside)
+  - Write a function `fightArctic`, that only allows ice monsters to fight each other. (Just call normal arena fight inside)
     - Write a test
   - Write a function `fightTundra`, that allows ice and poison lakoms to fight each other.
     - Hint: use a Union Type
